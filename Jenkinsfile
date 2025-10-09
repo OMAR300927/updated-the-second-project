@@ -9,16 +9,13 @@ pipeline {
 
         stage('Build and push the image') {
             steps {
-                withCredentials([usernamePassword(credentialsId: 'omarsa999',
-                                usernameVariable: 'DOCKER_USER',
-                                passwordVariable: 'DOCKER_PASS')]) {
-                    sh 'echo "$DOCKER_PASS" | docker login -u "$DOCKER_USER" --password-stdin'
+                    script {
+                        docker.withRegistry('https://index.docker.io/v1/', 'dockerhub') {
+                        def image = docker.build("omarsa999/mysecondimage:${BUILD_NUMBER}", "./htmlpage")
+                        image.push()
+                        image.push("latest")
+                    }
                 }
-                sh 'docker build -t $DOCKER_USER/mysecondimage:%BUILD_NUMBER% ./htmlpage'
-                sh 'docker push $DOCKER_USER/mysecondimage:%BUILD_NUMBER%'
-
-                sh "docker tag $DOCKER_USER/mysecondimage:%BUILD_NUMBER% $DOCKER_USER/mysecondimage:latest"
-                sh "docker push $DOCKER_USER/mysecondimage:latest"
             }
         }
 
