@@ -3,7 +3,7 @@ pipeline {
     stages{
         stage('Checkout') {
             steps {
-                checkout scm
+                git 'https://github.com/OMAR300927/updated-the-second-project.git'
             }
         }
 
