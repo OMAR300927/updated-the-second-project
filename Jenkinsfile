@@ -12,20 +12,20 @@ pipeline {
                 withCredentials([usernamePassword(credentialsId: 'omarsa999',
                                 usernameVariable: 'DOCKER_USER',
                                 passwordVariable: 'DOCKER_PASS')]) {
-                    bat 'docker login -u %DOCKER_USER% -p %DOCKER_PASS%'
+                    sh 'echo "$DOCKER_PASS" | docker login -u "$DOCKER_USER" --password-stdin'
                 }
-                bat 'docker build -t omarsa999/mysecondimage:%BUILD_NUMBER% ./htmlpage'
-                bat 'docker push omarsa999/mysecondimage:%BUILD_NUMBER%'
+                sh 'docker build -t omarsa999/mysecondimage:%BUILD_NUMBER% ./htmlpage'
+                sh 'docker push omarsa999/mysecondimage:%BUILD_NUMBER%'
 
-                bat "docker tag omarsa999/mysecondimage:%BUILD_NUMBER% omarsa999/mysecondimage:latest"
-                bat "docker push omarsa999/mysecondimage:latest"
+                sh "docker tag omarsa999/mysecondimage:%BUILD_NUMBER% omarsa999/mysecondimage:latest"
+                sh "docker push omarsa999/mysecondimage:latest"
             }
         }
 
         stage('Deploy K8s cluster with ansible') {
             steps {
                 withCredentials([sshUserPrivateKey(credentialsId: 'ansible_vm', keyFileVariable: 'SSH_KEY', usernameVariable: 'SSH_USER')]) {
-                    bat '''
+                    sh '''
                         @echo off
                         setlocal enabledelayedexpansion
 
