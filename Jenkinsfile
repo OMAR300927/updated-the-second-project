@@ -22,7 +22,9 @@ pipeline {
         stage('Deploy K8s cluster with ansible') {
             steps {
                 sshagent(['ansible-vm']) {
-                    sh 'ansible-playbook -i inventory.ini apply-cluster.yml -vvv'
+                    sh '''
+                    ssh -o StrictHostKeyChecking=no omar@192.168.56.101 "ansible-playbook -i /home/omar/inventory.ini /home/omar/apply-cluster.yml"
+                    '''
                 }
             }
         }
