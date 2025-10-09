@@ -14,11 +14,11 @@ pipeline {
                                 passwordVariable: 'DOCKER_PASS')]) {
                     sh 'echo "$DOCKER_PASS" | docker login -u "$DOCKER_USER" --password-stdin'
                 }
-                sh 'docker build -t omarsa999/mysecondimage:%BUILD_NUMBER% ./htmlpage'
-                sh 'docker push omarsa999/mysecondimage:%BUILD_NUMBER%'
+                sh 'docker build -t $DOCKER_USER/mysecondimage:%BUILD_NUMBER% ./htmlpage'
+                sh 'docker push $DOCKER_USER/mysecondimage:%BUILD_NUMBER%'
 
-                sh "docker tag omarsa999/mysecondimage:%BUILD_NUMBER% omarsa999/mysecondimage:latest"
-                sh "docker push omarsa999/mysecondimage:latest"
+                sh "docker tag $DOCKER_USER/mysecondimage:%BUILD_NUMBER% $DOCKER_USER/mysecondimage:latest"
+                sh "docker push $DOCKER_USER/mysecondimage:latest"
             }
         }
 
