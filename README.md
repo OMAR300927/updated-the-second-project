@@ -49,7 +49,6 @@ Build and deploy a simple HTML page using Jenkins, Kubernetes and Ansible
 
 # Notes
 
-* I used inventory.ini file on VM
-* And use ansible-vault by creating an encrypted vault.yml with vault_key.yml to decrypt it on the VM
-* I used -tt to force activation TTY , and -vvv for debugging
-* This is just static HTML page so the html-secret will not work , you need to use something like ingress or backend app like flask or node.js
+* I created and used inventory.ini file on VM
+* This is just static HTML page so the html-secret will not work , you need to use something like ingress use TLS secret or backend app like flask or node.js
+* I have ansible-lint and it's used to give you the best-practice on ansible files, for now i don't need it so i write `# ansible-lint: skip` at the beginning of the file `apply-cluster.yml`

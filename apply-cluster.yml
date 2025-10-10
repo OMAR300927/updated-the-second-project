@@ -1,0 +1,8 @@
+# ansible-lint: skip
+---
+- name: Apply the K8s cluster
+  hosts: local_machine
+
+  tasks:
+    - name: Apply K8s cluster
+      command: kubectl apply -f updated-the-second-project/K8s
